@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu TCC - Pesquisa Acadêmica 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #cbd5e1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .slide-container {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            font-family: 'DM Sans', sans-serif;
+            max-width: 800px;
+            width: 100%;
+            min-height: 500px;
+            overflow: hidden;
+            padding: 40px;
+            position: relative;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .slide-container.active {
+            display: flex;
+        }
+
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, #005088, #11caa0);
+        }
+
+        .slide-container::after {
+            content: 'PROJETO TCC - PESQUISA DE CAMPO 2026';
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 10px;
+            color: #94a3b8;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #005088;
+            font-family: 'Merriweather', serif;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .slide-title {
+            color: #005088;
+            font-family: 'Merriweather', serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            text-align: left;
+        }
+
+        p, label {
+            color: #334155;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            width: 100%;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            background: #f8fafc;
+            font-size: 16px;
+        }
+
+        .warning-box {
+            background-color: #fff1f2;
+            border: 3px dashed #f43f5e;
+            border-radius: 16px;
+            padding: 20px;
+            color: #e11d48;
+        }
+
+        .btn-next {
+            background-color: #005088;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 20px;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+            transition: transform 0.2s;
+            width: 100%;
+        }
+
+        .btn-next:hover {
+            transform: scale(1.02);
+            background-color: #003d66;
+        }
+
+        .image-wrapper {
+            max-width: 300px;
+            height: 200px;
+            overflow: hidden;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .state-reveal {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 10px;
+            display: none;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<form action="https://formspree.io/f/mnjkpggw" method="POST" id="tccForm" style="width: 100%; max-width: 800px;">
+
+    <div class="slide-container active" id="slide1">
+        <h1>MEU TCC</h1>
+        <p style="font-size: 20px; color: #64748b; letter-spacing: 2px;">PESQUISA ACADÊMICA 2026.1</p>
+        <div style="width: 100px; height: 4px; background: #11caa0; margin: 20px auto;"></div>
+        <p style="font-style: italic;">
+            "Estudo qualitativo sobre comportamentos alimentares e perfis geográficos na população adulta."
+        </p>
+        <button type="button" class="btn-next" onclick="nextSlide(2)">Iniciar Protocolo</button>
+    </div>
+
+    <div class="slide-container" id="slide2">
+        <h2 class="slide-title">Identificação da Participante</h2>
+        <div class="content-area">
+            <label style="text-align: left; width: 100%;">Por favor, insira seu nome completo para registro no banco de dados:</label>
+            <input type="text" name="Nome" id="nomeParticipante" placeholder="Digite seu nome...">
+            <div class="image-wrapper">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/7652667203060846035" alt="Coração rosa">
+            </div>
+            <button type="button" class="btn-next" onclick="checkName()">Enviar Dados</button>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide3">
+        <h2 class="slide-title">Notificação do Sistema</h2>
+        <div class="content-area">
+            <div class="warning-box">
+                <p style="font-weight: bold; font-size: 22px; margin-bottom: 10px; color: #e11d48;">⚠️ AVISO IMPORTANTE!!!</p>
+                <p>Detectamos uma atualização pendente: seu nome será redefinido para <strong>Amor</strong> em breve.</p>
+            </div>
+            <div class="image-wrapper">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/8107708562981109961" alt="Cachorrinho">
+            </div>
+            <button type="button" class="btn-next" onclick="nextSlide(4)" style="background-color: #f43f5e;">Ciente / Prosseguir</button>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide4">
+        <h2 class="slide-title">Módulo I: Hábitos Noturnos</h2>
+        <div class="content-area">
+            <label style="text-align: left; width: 100%;">1. Qual seu lanche preferido em um fim de semana à noite?</label>
+            <input type="text" name="Lanche Preferido" placeholder="Ex: Pizza, hambúrguer, sushi...">
+            <div class="image-wrapper">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/16514648092964270035" alt="Patrick escrevendo">
+            </div>
+            <button type="button" class="btn-next" onclick="nextSlide(5)">Salvar Resposta</button>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide5">
+        <h2 class="slide-title">Módulo II: Análise de Sobremesas</h2>
+        <div class="content-area">
+            <label style="text-align: left; width: 100%;">2. Qual seu sorvete/açaí preferido?</label>
+            <input type="text" name="Sorvete ou Acai" placeholder="Sabores e acompanhamentos...">
+            <div class="image-wrapper">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/16514648092964270035" alt="Patrick escrevendo">
+            </div>
+            <button type="button" class="btn-next" onclick="nextSlide(6)">Salvar Resposta</button>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide6">
+        <h2 class="slide-title">Módulo III: Projeção de Habilidades</h2>
+        <div class="content-area">
+            <label style="text-align: left; width: 100%;">3. Qual super poder você gostaria de ter por apenas um dia?</label>
+            <input type="text" name="Superpoder" placeholder="Descreva o poder...">
+            <div class="image-wrapper">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/16514648092964270035" alt="Patrick escrevendo">
+            </div>
+            <button type="button" class="btn-next" onclick="nextSlide(7)">Salvar Resposta</button>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide7">
+        <h2 class="slide-title">Módulo IV: Mapeamento Regional</h2>
+        <div class="content-area">
+            <label style="text-align: left; width: 100%;">4. Se seu DDD do telefone fosse a numeração do seu dedo, de onde você seria?</label>
+            <select name="DDD ou Numero do Dedo" id="dddSelect" onchange="showRegion()">
+                <option value="">Selecione o número...</option>
+                <option value="14">Número 14</option>
+                <option value="15">Número 15</option>
+                <option value="16">Número 16</option>
+                <option value="17">Número 17</option>
+                <option value="18">Número 18</option>
+                <option value="19">Número 19</option>
+                <option value="20">Número 20</option>
+            </select>
+            <div id="regionMsg" class="state-reveal"></div>
+            <div class="image-wrapper">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/16514648092964270035" alt="Patrick escrevendo">
+            </div>
+            <button type="submit" class="btn-next">Finalizar Pesquisa Acadêmica</button>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide8">
+        <h2 class="slide-title">Conclusão do Protocolo</h2>
+        <div class="content-area">
+            <p style="font-size: 24px; font-weight: bold; color: #11caa0;">Obrigado pelas respostas!</p>
+            <p>Os dados foram processados com sucesso.</p>
+            <p>Por favor, <strong>envie uma mensagem ao dono do TCC</strong> indicando que você acabou de responder!</p>
+            <div class="image-wrapper">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/945498447688480674" alt="Gatinhos aperto de mao">
+            </div>
+        </div>
+    </div>
+
+</form>
+
+<script>
+    // Função para avançar os slides
+    function nextSlide(n) {
+        document.querySelectorAll('.slide-container').forEach(s => s.classList.remove('active'));
+        document.getElementById('slide' + n).classList.add('active');
+    }
+
+    // Validação do nome
+    function checkName() {
+        const nome = document.getElementById('nomeParticipante').value;
+        if(nome.trim() === "") {
+            alert("Por favor, insira o nome para o registro acadêmico.");
+        } else {
+            nextSlide(3);
+        }
+    }
+
+    // Revelar o estado na tela com base no DDD escolhido
+    function showRegion() {
+        const val = document.getElementById('dddSelect').value;
+        const msg = document.getElementById('regionMsg');
+        let text = "";
+        switch(val) {
+            case "14": text = "📍 Região: Interior SP (Bauru/Marília)"; break;
+            case "15": text = "📍 Região: Interior SP (Sorocaba)"; break;
+            case "16": text = "📍 Região: Interior SP (Ribeirão Preto)"; break;
+            case "17": text = "📍 Região: Interior SP (S. J. Rio Preto)"; break;
+            case "18": text = "📍 Região: Interior SP (Pres. Prudente)"; break;
+            case "19": text = "📍 Região: Interior SP (Campinas)"; break;
+            case "20": text = "📍 Região: Estado Secreto/Exclusivo ✨"; break;
+        }
+        if(text) {
+            msg.innerText = text;
+            msg.style.display = "block";
+        }
+    }
+
+    // Código inteligente: intercepta o envio do Formspree e joga ela para o slide final dos gatinhos
+    document.getElementById('tccForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // Impede a página de atualizar bruscamente
+        const form = this;
+        
+        fetch(form.action, {
+            method: form.method,
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+        }).then(response => {
+            // Independente de qualquer coisa, leva ela para o slide dos gatinhos
+            nextSlide(8);
+        }).catch(error => {
+            nextSlide(8);
+        });
+    });
+</script>
+
+</body>
+</html
